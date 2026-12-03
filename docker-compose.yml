@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  nexus-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - VIRUSTOTAL_API_KEY=${VIRUSTOTAL_API_KEY}
+      - SHODAN_API_KEY=${SHODAN_API_KEY}
+      - SLACK_WEBHOOK_URL=${SLACK_WEBHOOK_URL}
+      - DRY_RUN=true
+    volumes:
+      - ./nexus:/app/nexus
+    command: uvicorn nexus.api.server:app --host 0.0.0.0 --port 8000 --reload
